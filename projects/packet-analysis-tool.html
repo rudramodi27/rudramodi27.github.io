@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Network Packet Analysis Tool | Case Study — Rudra Modi</title>
+  <meta name="description" content="Packet Analysis Tool case study (rudramodi27/Packet_Analysis_Tool): Python and Scapy packet capture, TCP SYN scan detection, and event logging.">
+  <link rel="canonical" href="https://rudramodi27.github.io/projects/packet-analysis-tool.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rudramodi27.github.io/projects/packet-analysis-tool.html">
+  <meta property="og:title" content="Network Packet Analysis Tool | Case Study — Rudra Modi">
+  <meta property="og:description" content="Python &amp; Scapy utility for live TCP/UDP header dissection, SYN scan detection, and timestamped alert logging.">
+  <meta property="og:image" content="https://rudramodi27.github.io/assets/img/projects/honeypot/dashboard.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Network Packet Analysis Tool | Case Study — Rudra Modi">
+  <meta name="twitter:description" content="Python &amp; Scapy packet inspection utility for SYN scan and suspicious IP alerting.">
+  <meta name="twitter:image" content="https://rudramodi27.github.io/assets/img/projects/honeypot/dashboard.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="../index.html" class="brand" aria-label="Rudra Modi Home">
+        <span class="brand__mark" aria-hidden="true">RM</span>
+        <span>Rudra Modi</span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="Open navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <nav id="nav-menu" class="nav-menu" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../index.html#about" class="nav-link">About</a></li>
+          <li><a href="../index.html#skills" class="nav-link">Skills</a></li>
+          <li><a href="../index.html#projects" class="nav-link is-active">Projects</a></li>
+          <li><a href="../index.html#labs" class="nav-link">SOC Labs</a></li>
+          <li><a href="../index.html#experience" class="nav-link">Experience</a></li>
+          <li><a href="../index.html#certifications" class="nav-link">Certs</a></li>
+          <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <a href="../index.html#resume" class="btn btn--primary btn--sm nav-cta">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="case-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html#projects">Projects</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Packet Analysis Tool</span>
+        </nav>
+
+        <div class="hero__status">
+          <span class="badge badge--info">CLI Utility</span>
+          <span class="badge">Network Traffic Analysis</span>
+        </div>
+
+        <h1 class="case-hero__title">Network Packet Analysis Tool</h1>
+        <p class="section__subtitle">
+          Python and Scapy packet inspection utility built to dissect IP/TCP/UDP traffic, detect TCP SYN scan flags, flag suspicious source IPs, and log timestamped alerts.
+        </p>
+      </div>
+    </section>
+
+    <div class="container case-layout">
+      <article class="case-article">
+        <section class="case-block">
+          <h2>1. Problem Statement</h2>
+          <p>
+            Understanding network intrusion detection at the SOC Analyst L1 level requires hands-on familiarity with raw Layer 3 and Layer 4 packet structures—specifically how IP addresses, transport protocols, and TCP control flags distinguish benign sessions from reconnaissance scans.
+          </p>
+        </section>
+
+        <section class="case-block">
+          <h2>2. Objective</h2>
+          <p>
+            Build a lightweight, modular Python CLI tool using Scapy to capture live traffic, inspect packet headers, detect TCP SYN scan attempts and watchlisted source IPs, and persist timestamped alerts for review.
+          </p>
+        </section>
+
+        <section class="case-block">
+          <h2>3. Architecture</h2>
+          <p>
+            Organized across four focused Python scripts: <code>main.py</code> (orchestrator), <code>packet_Capture.py</code> (standalone Scapy sniffer), <code>packet_analysis.py</code> (rule checks), and <code>reporting.py</code> (timestamped file logger).
+          </p>
+          <div class="architecture-diagram" aria-label="Packet Analysis Tool Flow">
+            <div class="arch-flow">
+              <div class="arch-node">
+                <div class="arch-node__title">Live Capture</div>
+                <div class="arch-node__desc"><code>scapy.sniff(prn=analyze_packet, count=50)</code> captures frames from interface.</div>
+              </div>
+              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+              <div class="arch-node">
+                <div class="arch-node__title">Header Dissection</div>
+                <div class="arch-node__desc">Extracts <code>IP.src</code>, <code>IP.dst</code>, <code>TCP</code> / <code>UDP</code> protocol, and <code>TCP.flags</code>.</div>
+              </div>
+              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+              <div class="arch-node">
+                <div class="arch-node__title">Detection Checks</div>
+                <div class="arch-node__desc">Flags <code>flags &amp; 0x02</code> (SYN) and source IPs in <code>suspicious_ips</code>.</div>
+              </div>
+              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+              <div class="arch-node">
+                <div class="arch-node__title">Reporting</div>
+                <div class="arch-node__desc">Prints console telemetry and appends alerts to <code>packet_analysis_report.txt</code>.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-block">
+          <h2>4. Implemented Features</h2>
+          <ul class="check-list">
+            <li>Live packet sniffing via Scapy (<code>count=50</code> default configurable in <code>main.py</code>).</li>
+            <li>Protocol classification (<code>TCP</code>, <code>UDP</code>, <code>Other</code>) with real-time <code>src -&gt; dst</code> console output.</li>
+            <li>Bitwise TCP flag inspection (<code>flags &amp; 0x02</code>) to detect SYN scan traffic.</li>
+            <li>Watchlist matching against configured <code>suspicious_ips</code> with timestamped file logging (<code>packet_analysis_report.txt</code>).</li>
+          </ul>
+        </section>
+
+        <section class="case-block">
+          <h2>5. Implementation Details &amp; Sample Output</h2>
+          <p>
+            Built with Python and <code>scapy</code>. In <code>main.py</code>, <code>log_event()</code> prepends <code>datetime.now().strftime("%Y-%m-%d %H:%M:%S")</code> before appending alerts to <code>packet_analysis_report.txt</code>. Sample documented log format from the repository README:
+          </p>
+          <pre class="code-sample">2025-09-26 13:45:22.123456 - [!] Suspicious IP detected: 192.168.1.100
+2025-09-26 13:45:23.654321 - [!] TCP SYN Scan attempt from 10.0.0.50 to 192.168.1.20</pre>
+        </section>
+
+        <section class="case-block">
+          <h2>6. Challenges &amp; Lessons Learned</h2>
+          <ul class="check-list">
+            <li><strong>Bitwise Flag Accuracy vs. String Matching:</strong> Checking <code>flags &amp; 0x02</code> in <code>main.py</code> reliably catches packets containing the SYN bit even when combined with other flags, whereas exact string matching (<code>flags == "S"</code>) only captures pure SYN packets.</li>
+            <li><strong>False-Positive Awareness for SOC Operations:</strong> Triggering an alert on every single SYN packet is noisy on busy networks because normal TCP handshakes start with SYN; production IDS/SOC tuning requires threshold windows and destination-port diversity tracking.</li>
+          </ul>
+        </section>
+
+        <section class="case-block">
+          <h2>7. Screenshots &amp; Visual Evidence</h2>
+          <div class="notice-pending">
+            <strong>Screenshots Pending Capture:</strong> This repository is a CLI Python script without GUI screenshot assets committed; documented output snippets above are taken directly from the repository README.
+          </div>
+        </section>
+      </article>
+
+      <aside class="case-sidebar">
+        <div class="card">
+          <h2 class="snapshot-card__title" style="margin-bottom: 14px;">Project Metadata</h2>
+          <dl class="snapshot-list">
+            <div class="snapshot-item">
+              <dt class="snapshot-item__label">Project Status</dt>
+              <dd class="snapshot-item__value">Completed Mini-Project (CLI)</dd>
+            </div>
+            <div class="snapshot-item">
+              <dt class="snapshot-item__label">Live Demo</dt>
+              <dd class="snapshot-item__value">CLI script — run locally with <code>pip install scapy</code> and <code>python main.py</code></dd>
+            </div>
+            <div class="snapshot-item">
+              <dt class="snapshot-item__label">Technology Stack</dt>
+              <dd class="snapshot-item__value">Python, Scapy, TCP/IP</dd>
+            </div>
+            <div class="snapshot-item">
+              <dt class="snapshot-item__label">Repository</dt>
+              <dd class="snapshot-item__value">
+                <a href="https://github.com/rudramodi27/Packet_Analysis_Tool" target="_blank" rel="noopener noreferrer">github.com/rudramodi27/Packet_Analysis_Tool &rarr;</a>
+              </dd>
+            </div>
+          </dl>
+          <div style="margin-top: 18px;">
+            <a href="../index.html#projects" class="btn btn--secondary btn--sm" style="width: 100%;">Back to All Projects</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>&copy; <span id="current-year">2026</span> Rudra Modi. Evidence-based Cybersecurity Portfolio.</p>
+      <p><a href="../index.html">Return to Home</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

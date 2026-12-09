@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://rudramodi27.github.io/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://rudramodi27.github.io/projects/netsentinel-siem.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rudramodi27.github.io/projects/honeypot-suite.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rudramodi27.github.io/projects/forensiq.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rudramodi27.github.io/projects/packet-analysis-tool.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+</urlset>

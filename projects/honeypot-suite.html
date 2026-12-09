@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Honeypot Suite | Case Study — Rudra Modi</title>
+  <meta name="description" content="Honeypot Suite case study (rudramodi27/honeypot-suite): multi-service honeypot with MITRE ATT&amp;CK mapping, 18 YARA rules, and STIX 2.1 export.">
+  <link rel="canonical" href="https://rudramodi27.github.io/projects/honeypot-suite.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rudramodi27.github.io/projects/honeypot-suite.html">
+  <meta property="og:title" content="Honeypot Suite | Case Study — Rudra Modi">
+  <meta property="og:description" content="Multi-service defensive honeypot with MITRE ATT&amp;CK mapping, YARA malware rules, STIX 2.1 export, and Flask/SocketIO dashboard.">
+  <meta property="og:image" content="https://rudramodi27.github.io/assets/img/projects/honeypot/dashboard.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Honeypot Suite | Case Study — Rudra Modi">
+  <meta name="twitter:description" content="Multi-service defensive honeypot with MITRE ATT&amp;CK mapping, YARA rules, and STIX 2.1 export.">
+  <meta name="twitter:image" content="https://rudramodi27.github.io/assets/img/projects/honeypot/dashboard.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="../index.html" class="brand" aria-label="Rudra Modi Home">
+        <span class="brand__mark" aria-hidden="true">RM</span>
+        <span>Rudra Modi</span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="Open navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <nav id="nav-menu" class="nav-menu" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../index.html#about" class="nav-link">About</a></li>
+          <li><a href="../index.html#skills" class="nav-link">Skills</a></li>
+          <li><a href="../index.html#projects" class="nav-link is-active">Projects</a></li>
+          <li><a href="../index.html#labs" class="nav-link">SOC Labs</a></li>
+          <li><a href="../index.html#experience" class="nav-link">Experience</a></li>
+          <li><a href="../index.html#certifications" class="nav-link">Certs</a></li>
+          <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <a href="../index.html#resume" class="btn btn--primary btn--sm nav-cta">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="case-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html#projects">Projects</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Honeypot Suite</span>
+        </nav>
+
+        <div class="hero__status">
+          <span class="badge badge--teal">v1.0.0 Released</span>
+          <span class="badge">29 Pytest Tests &amp; Docker CI</span>
+        </div>
+
+        <h1 class="case-hero__title">Honeypot Suite — Multi-Service Defensive Telemetry &amp; STIX Platform</h1>
+        <p class="section__subtitle">
+          Multi-protocol honeypot capturing, classifying, YARA-scanning, MITRE ATT&amp;CK-mapping, and exporting attacker behavior as STIX 2.1 threat intelligence bundles.
+        </p>
+      </div>
+    </section>
+
+    <div class="container case-layout">
+      <article class="case-article">
+        <section class="case-block">
+          <h2>1. Problem Statement</h2>
+          <p>
+            Introductory honeypots often write raw connection text to local log files without structured malware detection, standardized MITRE ATT&amp;CK technique mapping, evidence integrity hashing, or machine-readable threat intelligence export for downstream SOC pipelines.
+          </p>
+        </section>
+
+        <section class="case-block">
+          <h2>2. Objective</h2>
+          <p>
+            Deliver a containerized, testable defensive honeypot platform that emulates common attacker targets (SSH, HTTP, FTP, and additional protocol decoys), enriches interactions, scans captured uploads with YARA, tracks chain of custody, and surfaces real-time telemetry in a web SOC dashboard.
+          </p>
+        </section>
+
+        <section class="case-block">
+          <h2>3. Architecture</h2>
+          <p>
+            Decoy service modules (<code>ssh_honeypot.py</code>, <code>http_honeypot.py</code>, <code>ftp_honeypot.py</code>, <code>decoy_services.py</code>) listen for connections and route events through <code>run.py</code> integration hooks into SQLAlchemy (<code>database.py</code>), YARA scanning (<code>yara_scanner.py</code>), MITRE ATT&amp;CK mapping (<code>mitre_attack.py</code>), STIX 2.1 export (<code>stix_export.py</code>), and the Flask + SocketIO web UI (<code>web_dashboard.py</code>).
+          </p>
+          <div class="architecture-diagram" aria-label="Honeypot Suite Architecture Flow">
+            <div class="arch-flow">
+              <div class="arch-node">
+                <div class="arch-node__title">Protocol Decoys</div>
+                <div class="arch-node__desc">SSH (Paramiko), HTTP portal, FTP, MySQL, Redis, SMTP, DNS, ES.</div>
+              </div>
+              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+              <div class="arch-node">
+                <div class="arch-node__title">Telemetry &amp; Mapping</div>
+                <div class="arch-node__desc"><code>logger.py</code>, <code>alert_system.py</code>, <code>mitre_attack.py</code> (26 signatures).</div>
+              </div>
+              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+              <div class="arch-node">
+                <div class="arch-node__title">SQLAlchemy DB</div>
+                <div class="arch-node__desc">6 tables: events, alerts, ip_intel, sessions, mitre_events, malware.</div>
+              </div>
+              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+              <div class="arch-node">
+                <div class="arch-node__title">Analysis &amp; Export</div>
+                <div class="arch-node__desc">18 YARA rules, Flask+SocketIO UI, TLP-marked STIX 2.1 bundles.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-block">
+          <h2>4. Implemented Features</h2>
+          <ul class="check-list">
+            <li><strong>Multi-Service Emulation:</strong> Interactive SSH shell, HTTP admin portal with SQLi/upload traps, FTP fake filesystem, and decoy banners for MySQL, Redis, SMTP, DNS, HTTPS, and Elasticsearch.</li>
+            <li><strong>YARA Malware Engine:</strong> 18 built-in rules covering webshells, reverse shells, Log4Shell, ShellShock, cryptominers, and persistence; captured payloads stay quarantined (<code>is_quarantined=True</code>) and are never executed.</li>
+            <li><strong>MITRE ATT&amp;CK Mapping:</strong> Updated <code>mitre_attack.py</code> so all 26 known scanner signatures map accurately (fixing an earlier 5/26 coverage gap).</li>
+            <li><strong>STIX 2.1 Threat Sharing:</strong> Exports TLP-marked STIX 2.1 bundles containing <code>indicator</code>, <code>attack-pattern</code>, <code>relationship</code>, and <code>report</code> objects.</li>
+            <li><strong>Testing &amp; Deployment:</strong> 29 pytest unit/integration tests, unified <code>config.yaml</code> + environment overrides, <code>Dockerfile</code>/<code>docker-compose.yml</code>, and GitHub Actions CI.</li>
+          </ul>
+        </section>
+
+        <section class="case-block">
+          <h2>5. Implementation Details &amp; Honest Caveats</h2>
+          <p>
+            As documented transparently in the project README, <code>run.py</code> patches <code>logger.log()</code>, <code>alert_system.trigger()</code>, and <code>mitre_attack.map_and_log()</code> at startup so original service modules stay cleanly decoupled. Known limitations include offline IP-range <code>_geoip()</code> heuristics (in place of MaxMind <code>.mmdb</code>), separate <code>cache/ip_cache.json</code> enrichment, and disabled-by-default Docker-in-Docker Cowrie sandboxing (<code>sandbox.enabled: false</code>).
+          </p>
+        </section>
+
+        <section class="case-block">
+          <h2>6. Challenges &amp; Solutions</h2>
+          <ul class="check-list">
+            <li><strong>Scanner Coverage Gap in ATT&amp;CK Mapping:</strong> Auditing <code>mitre_attack.py</code> revealed only 5 of 26 scanner signatures mapped to <code>T1595</code>; expanded coverage across all 26 signatures and added regression tests.</li>
+            <li><strong>Upgrading Desktop GUI to Containerized SOC App:</strong> Replaced the single-machine Tkinter GUI and flat JSON-line files with SQLAlchemy models, Flask/SocketIO live dashboards, and non-root Docker <code>NET_BIND_SERVICE</code> capabilities.</li>
+          </ul>
+        </section>
+
+        <section class="case-block">
+          <h2>7. Verified Dashboard Screenshots</h2>
+          <div class="gallery-grid">
+            <figure class="gallery-figure">
+              <img src="../assets/img/projects/honeypot/dashboard.png" alt="Honeypot Suite Overview Dashboard showing 24h events, service breakdown chart, and top attacking IPs" width="1280" height="720">
+              <figcaption>Overview Dashboard — Real-time event counters, service breakdown, and live feed.</figcaption>
+            </figure>
+            <figure class="gallery-figure">
+              <img src="../assets/img/projects/honeypot/mitre-attack.png" alt="Honeypot Suite MITRE ATT&amp;CK Coverage Heatmap across Recon, Initial Access, Execution, Persistence, and Discovery" width="1280" height="320">
+              <figcaption>MITRE ATT&amp;CK Mapping — Coverage heatmap across adversarial tactics.</figcaption>
+            </figure>
+            <figure class="gallery-figure">
+              <img src="../assets/img/projects/honeypot/events.png" alt="Honeypot Suite Events table view" width="1280" height="720">
+              <figcaption>Events Log View — Structured connection and session telemetry.</figcaption>
+            </figure>
+            <figure class="gallery-figure">
+              <img src="../assets/img/projects/honeypot/attack-map.png" alt="Honeypot Suite Global Attack Map visualization" width="1280" height="720">
+              <figcaption>Attack Map — Geographic visualization of inbound attacker connections.</figcaption>
+            </figure>
+          </div>
+        </section>
+      </article>
+
+      <aside class="case-sidebar">
+        <div class="card">
+          <h2 class="snapshot-card__title" style="margin-bottom: 14px;">Project Metadata</h2>
+          <dl class="snapshot-list">
+            <div class="snapshot-item">
+              <dt class="snapshot-item__label">Project Status</dt>
+              <dd class="snapshot-item__value">Released v1.0.0 (29 Pytest Tests + CI)</dd>
+            </div>
+            <div class="snapshot-item">
+              <dt class="snapshot-item__label">Live Demo</dt>
+              <dd class="snapshot-item__value">Not publicly exposed — deploy locally via <code>docker-compose up -d</code> or <code>python run.py</code></dd>
+            </div>
+            <div class="snapshot-item">
+              <dt class="snapshot-item__label">Technology Stack</dt>
+              <dd class="snapshot-item__value">Python 3.11, Flask, SocketIO, SQLAlchemy, SQLite, Paramiko, YARA, STIX 2.1, Docker</dd>
+            </div>
+            <div class="snapshot-item">
+              <dt class="snapshot-item__label">Repository</dt>
+              <dd class="snapshot-item__value">
+                <a href="https://github.com/rudramodi27/honeypot-suite" target="_blank" rel="noopener noreferrer">github.com/rudramodi27/honeypot-suite &rarr;</a>
+              </dd>
+            </div>
+          </dl>
+          <div style="margin-top: 18px;">
+            <a href="../index.html#projects" class="btn btn--secondary btn--sm" style="width: 100%;">Back to All Projects</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>&copy; <span id="current-year">2026</span> Rudra Modi. Evidence-based Cybersecurity Portfolio.</p>
+      <p><a href="../index.html">Return to Home</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

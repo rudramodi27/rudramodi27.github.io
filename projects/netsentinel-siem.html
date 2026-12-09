@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NetSentinel SIEM &amp; SOC Platform | Case Study — Rudra Modi</title>
+  <meta name="description" content="NetSentinel SIEM case study (rudramodi27/SIEM): FastAPI, PostgreSQL, SQLAlchemy, Alembic log ingestion, RBAC, alerting, and SOC case tracking.">
+  <link rel="canonical" href="https://rudramodi27.github.io/projects/netsentinel-siem.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rudramodi27.github.io/projects/netsentinel-siem.html">
+  <meta property="og:title" content="NetSentinel SIEM &amp; SOC Platform | Rudra Modi">
+  <meta property="og:description" content="FastAPI &amp; PostgreSQL SIEM backend with log ingestion, full-text search, RBAC, alerting, and DFIR case management.">
+  <meta property="og:image" content="https://rudramodi27.github.io/assets/img/projects/honeypot/dashboard.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NetSentinel SIEM &amp; SOC Platform | Rudra Modi">
+  <meta name="twitter:description" content="FastAPI &amp; PostgreSQL SIEM backend for log ingestion, alerting, and SOC case workflows.">
+  <meta name="twitter:image" content="https://rudramodi27.github.io/assets/img/projects/honeypot/dashboard.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="../index.html" class="brand" aria-label="Rudra Modi Home">
+        <span class="brand__mark" aria-hidden="true">RM</span>
+        <span>Rudra Modi</span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="Open navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <nav id="nav-menu" class="nav-menu" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../index.html#about" class="nav-link">About</a></li>
+          <li><a href="../index.html#skills" class="nav-link">Skills</a></li>
+          <li><a href="../index.html#projects" class="nav-link is-active">Projects</a></li>
+          <li><a href="../index.html#labs" class="nav-link">SOC Labs</a></li>
+          <li><a href="../index.html#experience" class="nav-link">Experience</a></li>
+          <li><a href="../index.html#certifications" class="nav-link">Certs</a></li>
+          <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <a href="../index.html#resume" class="btn btn--primary btn--sm nav-cta">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="case-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html#projects">Projects</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">NetSentinel SIEM</span>
+        </nav>
+
+        <div class="hero__status">
+          <span class="badge badge--teal">Backend Implemented</span>
+          <span class="badge">SOC &amp; DFIR Architecture</span>
+        </div>
+
+        <h1 class="case-hero__title">NetSentinel — Enterprise SIEM &amp; SOC Platform</h1>
+        <p class="section__subtitle">
+          API-driven Security Information and Event Management (SIEM) and SOC case management backend built with FastAPI, PostgreSQL, SQLAlchemy, and Alembic.
+        </p>
+      </div>
+    </section>
+
+    <div class="container case-layout">
+      <article class="case-article">
+        <section class="case-block">
+          <h2>1. Problem Statement</h2>
+          <p>
+            Security teams and entry-level SOC analysts need a unified pipeline to ingest raw security logs with reliable timestamps and source IPs, surface high-severity events automatically, search historical records rapidly, and link Indicators of Compromise (IOCs), timelines, and hashed evidence artifacts into structured investigation cases.
+          </p>
+        </section>
+
+        <section class="case-block">
+          <h2>2. Objective</h2>
+          <p>
+            Build a modular, production-patterned SIEM and DFIR backend exposing authenticated REST APIs for log ingestion, full-text log search, rule-based alerting on <code>HIGH</code> and <code>CRITICAL</code> severity events, role-based access control (RBAC), and chain-of-custody evidence tracking.
+          </p>
+        </section>
+
+        <section class="case-block">
+          <h2>3. Architecture</h2>
+          <p>
+            The FastAPI application (<code>app/main.py</code>) separates concerns across authentication (<code>auth</code>), log ingestion (<code>logs</code>), search (<code>search</code>), alerting (<code>alerts</code>), and investigation cases (<code>cases</code>). Operational records live in PostgreSQL with Alembic schema migrations, while uploaded evidence binaries reside on the local filesystem so the database retains only SHA-256 hashes and custody metadata.
+          </p>
+          <div class="architecture-diagram" aria-label="NetSentinel SIEM Architecture Flow">
+            <div class="arch-flow">
+              <div class="arch-node">
+                <div class="arch-node__title">Client / Collector</div>
+                <div class="arch-node__desc">Authenticates via JWT (<code>POST /auth/login</code>) and submits logs or queries.</div>
+              </div>
+              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+              <div class="arch-node">
+                <div class="arch-node__title">FastAPI API Layer</div>
+                <div class="arch-node__desc">Routers: <code>auth</code>, <code>logs</code>, <code>search</code>, <code>alerts</code>, <code>cases</code>, <code>/health</code>.</div>
+              </div>
+              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+              <div class="arch-node">
+                <div class="arch-node__title">PostgreSQL + Alembic</div>
+                <div class="arch-node__desc">Logs, full-text search indexes, RBAC roles, alerts, cases, IOCs, timelines.</div>
+              </div>
+              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+              <div class="arch-node">
+                <div class="arch-node__title">Evidence Store</div>
+                <div class="arch-node__desc">Local filesystem storage (<code>data/evidence</code>) with streamed SHA-256 hashes.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-block">
+          <h2>4. Implemented Features</h2>
+          <ul class="check-list">
+            <li><strong>Validated Log Ingestion (<code>POST /logs/ingest</code>):</strong> Captures timestamped logs with source IP validation and triggers automatic alerts when severity is <code>HIGH</code> or <code>CRITICAL</code>.</li>
+            <li><strong>Full-Text Search &amp; Filtering (<code>GET /search</code>):</strong> Filters logs by time window, severity, and keywords with sorting and pagination via PostgreSQL full-text indexing.</li>
+            <li><strong>JWT Authentication &amp; RBAC (<code>POST /auth/login</code>):</strong> Role-based permissions via <code>app.seed</code> for <code>admin</code>, <code>analyst</code> (ingest/write cases), and <code>viewer</code> (read-only), backed by Argon2 password hashing (<code>pwdlib[argon2]</code>).</li>
+            <li><strong>SOC Case &amp; DFIR Tracking:</strong> Dedicated endpoints for cases (<code>POST/GET /cases</code>), IOCs (<code>/cases/{case_id}/iocs</code>), timelines (<code>/cases/{case_id}/timeline-events</code>), and SHA-256-hashed evidence uploads (<code>/cases/{case_id}/evidence</code>).</li>
+            <li><strong>Database Readiness &amp; Demo Walkthrough:</strong> Health endpoint (<code>/health</code>), Alembic migrations, and <code>scripts/demo_data.py</code> walkthrough dataset.</li>
+          </ul>
+        </section>
+
+        <section class="case-block">
+          <h2>5. Implementation Details</h2>
+          <p>
+            Dependencies verified in <code>requirements.txt</code> include <code>fastapi>=0.115</code>, <code>uvicorn[standard]>=0.30</code>, <code>SQLAlchemy>=2.0</code>, <code>psycopg[binary]>=3.2</code>, <code>pydantic-settings>=2.6</code>, <code>PyJWT>=2.9</code>, <code>pwdlib[argon2]>=0.2</code>, <code>python-multipart</code>, and <code>alembic>=1.14</code>. Lifecycle management in <code>app/main.py</code> cleanly disposes the SQLAlchemy engine on shutdown and exposes <code>/health</code> to verify database connectivity.
+          </p>
+        </section>
+
+        <section class="case-block">
+          <h2>6. Challenges &amp; Solutions</h2>
+          <ul class="check-list">
+            <li><strong>Large Binary Evidence vs. Database Bloat:</strong> Storing raw forensic artifacts inside PostgreSQL slows backups and queries. Solved by streaming SHA-256 hashes and writing files to the filesystem while storing only immutable metadata and paths in SQL.</li>
+            <li><strong>Safe Schema Evolution:</strong> Iterating on SOC case and IOC models risks breaking local environments. Solved by adopting Alembic migrations (<code>alembic upgrade head</code>) and explicit <code>app.models</code> registration.</li>
+          </ul>
+        </section>
+
+        <section class="case-block">
+          <h2>7. Screenshots &amp; Visual Evidence</h2>
+          <div class="notice-pending">
+            <strong>Screenshots Pending Capture:</strong> Inspection of <code>rudramodi27/SIEM/docs/screenshots/</code> confirmed only a placeholder README exists at this time; Swagger UI, search response, and alert output screenshots have not yet been committed to the repository.
+          </div>
+        </section>
+      </article>
+
+      <aside class="case-sidebar">
+        <div class="card">
+          <h2 class="snapshot-card__title" style="margin-bottom: 14px;">Project Metadata</h2>
+          <dl class="snapshot-list">
+            <div class="snapshot-item">
+              <dt class="snapshot-item__label">Project Status</dt>
+              <dd class="snapshot-item__value">Backend API Implemented (Local Deployment)</dd>
+            </div>
+            <div class="snapshot-item">
+              <dt class="snapshot-item__label">Live Demo</dt>
+              <dd class="snapshot-item__value">Not publicly hosted — run locally with PostgreSQL &amp; Uvicorn</dd>
+            </div>
+            <div class="snapshot-item">
+              <dt class="snapshot-item__label">Technology Stack</dt>
+              <dd class="snapshot-item__value">Python, FastAPI, PostgreSQL, SQLAlchemy 2.0, Alembic, PyJWT, Argon2</dd>
+            </div>
+            <div class="snapshot-item">
+              <dt class="snapshot-item__label">Repository</dt>
+              <dd class="snapshot-item__value">
+                <a href="https://github.com/rudramodi27/SIEM" target="_blank" rel="noopener noreferrer">github.com/rudramodi27/SIEM &rarr;</a>
+              </dd>
+            </div>
+          </dl>
+          <div style="margin-top: 18px;">
+            <a href="../index.html#projects" class="btn btn--secondary btn--sm" style="width: 100%;">Back to All Projects</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>&copy; <span id="current-year">2026</span> Rudra Modi. Evidence-based Cybersecurity Portfolio.</p>
+      <p><a href="../index.html">Return to Home</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>
