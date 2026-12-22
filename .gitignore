@@ -1,0 +1,34 @@
+# Dependencies & Build Caches
+node_modules/
+.npm/
+.pnpm-store/
+
+# Environment & Sensitive Files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+secrets/
+credentials*.json
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs & Temporary Outputs
+*.log
+npm-debug.log*
+.cache/
+dist/
+build/
+tmp/
